@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Costo stampa 3D</title>
+<meta name="claude:search" content="Calcolatore in italiano del costo di una stampa 3D con le stampanti Bambu Lab. Si inseriscono filamenti, ore, stampante, paese e lavoro a mano (supporti, montaggio), oppure si carica un file di Bambu Studio, e si ottiene la spesa di filamento e corrente. Ha quattro schede: calcolo, stampe salvate, confronto stampanti, confronto paesi. Aspetto da app verde e grigia con schede arrotondate e una stampante 3D realistica che si ruota col dito, con un vaso a strati nei colori scelti. 3D print cost calculator.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>@font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:100 900;font-display:swap}body{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}</style><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icona-192.png"><link rel="apple-touch-icon" href="icona-180.png"><meta name="theme-color" content="#262e31"><meta name="apple-mobile-web-app-title" content="Costo Stampa"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>dialog{max-width:420px;border:0;border-radius:18px;padding:22px;background:var(--card);color:var(--ink)}dialog::backdrop{background:#0009}dialog ol{padding-left:22px}dialog li{margin-block:8px}dialog form{margin-top:16px}dialog button{background:var(--btn);color:#fff;width:100%}</style>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eff1f2,#14181a);--card:light-dark(#fff,#21272a);--ink:light-dark(#1c2326,#f0f3f4);--mut:light-dark(#586367,#a5b0b4);--line:light-dark(#dde2e4,#3a4347);--soft:light-dark(#e4f6ea,#173a26);--green:#00ae42;--btn:#00983b;--txt:light-dark(#00783a,#4fd984);--dark:#262e31}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,-apple-system,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2{margin:0;line-height:1.15;letter-spacing:-.02em}h1{font-size:20px;font-weight:700}h2{font-size:18px;font-weight:700}
+.view>h2{font-size:30px}
+p{margin:0;max-width:68ch}a{color:inherit}
+header{--st:var(--safe-area-inset-top,env(safe-area-inset-top,0px));background:var(--dark);border-top:var(--st) solid var(--dark);color:#fff;display:flex;align-items:center;gap:32px;padding:0 max(24px,calc((100vw - 1200px)/2));min-height:60px;position:sticky;top:0;z-index:3}
+nav{display:flex;align-self:stretch;gap:4px}
+nav a{display:flex;align-items:center;gap:8px;padding:0 16px;min-height:60px;color:#c6ced1;text-decoration:none;font-weight:600;font-size:15px}
+nav a:hover{color:#fff}nav a[aria-current]{background:var(--btn);color:#fff}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#inst{margin-left:auto}
+main{max-width:1248px;margin:auto;padding:24px}
+.view{display:grid;gap:16px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.in{display:grid;gap:16px}
+.card{background:var(--card);border-radius:16px;padding:20px;display:grid;gap:16px;align-content:start}
+.out{background:linear-gradient(#364146,#1f2629);color:#fff;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:14px;position:sticky;top:84px}
+.f label{display:flex;flex-direction:column;justify-content:space-between}.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:block;font-weight:600;font-size:14px}
+input,select,button{font:inherit;color:inherit}
+input,select{width:100%;height:46px;margin-top:5px;padding:0 12px;border:1.5px solid transparent;border-radius:10px;background:var(--bg);font-weight:400;font-size:16px}
+input:hover,select:hover{border-color:var(--line)}
+input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+button,.btn{min-height:44px;padding:9px 20px;border:0;border-radius:23px;background:var(--soft);color:var(--txt);font-weight:600;cursor:pointer;font-size:16px}
+.btn,#save button,#inst{background:var(--btn);color:#fff}.btn{display:block;text-align:center;padding-block:11px}
+button:hover,.btn:hover{filter:brightness(1.08)}
+:focus-visible,input[type=file]:focus-visible+.btn{outline:3px solid var(--green);outline-offset:2px}
+::placeholder{color:var(--mut);opacity:1}
+.hint{font-size:14px;color:var(--mut)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.wide{grid-column:1/-1}
+summary{cursor:pointer;font-weight:700;font-size:18px;letter-spacing:-.02em}details .f{margin-top:16px}
+#tot{font-size:clamp(52px,7vw,84px);font-weight:800;line-height:1.05;letter-spacing:-.045em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#what{color:#d3dadc}
+#art{width:100%;max-height:310px;display:block}
+#art text{fill:#fff;font-size:16px}#art .v{font-size:24px;font-weight:700}
+#scene{margin:0 -22px;height:clamp(290px,33vw,430px)}#c3{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}#c3:active{cursor:grabbing}
+#parts{display:flex;flex-wrap:wrap;gap:10px 28px}#parts div{display:grid;grid-template-columns:14px auto;column-gap:8px;align-items:center;font-size:15px;color:#d3dadc}#parts i{width:14px;height:14px;border-radius:50%;border:1.5px solid #ffffff90}#parts b{grid-column:2;font-size:22px;line-height:1.2;color:#fff}
+#sell{font-size:20px;font-weight:700}
+#calc{color:#d3dadc}
+#save{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
+#save input{background:#fff;color:#1c2326}#save ::placeholder{color:#586367}#save button{height:46px}
+#acts{display:flex;flex-wrap:wrap;gap:10px}#acts button{background:#ffffff24;color:#fff}#qmsg{font-size:15px;color:#d3dadc}
+#add,#more{justify-self:start}
+#fils{display:grid;gap:8px}
+.fr{display:grid;grid-template-columns:46px minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr) 40px;gap:8px;align-items:center}
+.fr input,.fr select{margin:0;padding:0 8px}.fr input[type=color]{padding:5px;cursor:pointer}
+.fr button,.s .d{padding:0;background:none;color:var(--mut);font-size:22px;font-weight:400}
+.fh{font-weight:600;font-size:14px}
+.tools{display:grid;grid-template-columns:2fr 1fr;gap:12px;max-width:620px}
+#snote button{margin-left:6px}
+.s{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:8px;align-items:center;border-top:1px solid var(--line);padding-block:6px}.s:first-child{border:0}
+.s .o{text-align:left;background:none;color:var(--ink);font-weight:700;overflow-wrap:anywhere;padding-left:0;border-radius:8px}.s small{display:block;font-size:14px;color:var(--mut);font-weight:400}
+.s b{font-size:20px;font-variant-numeric:tabular-nums}
+.r{display:grid;grid-template-columns:210px minmax(0,1fr) 120px 100px;gap:14px;align-items:center;width:100%;border-radius:12px;text-align:left;padding:8px 12px;font-weight:400;background:none;color:var(--ink)}
+button.r:hover{background:var(--bg);filter:none}button.r[aria-pressed=true]{background:var(--soft);font-weight:700}
+.r .n{font-weight:600}.r .n small{display:block;font-size:13px;color:var(--mut);font-weight:400}
+.r .b{height:12px;border-radius:6px;background:light-dark(#e6eaec,#343d41);overflow:hidden}.r .b i{display:block;height:100%;min-width:4px;background:var(--green);border-radius:6px}
+.r .x{text-align:right;font-variant-numeric:tabular-nums}.r .t{font-weight:700}
+.head{font-size:14px;color:var(--mut)}.head .b{background:none}.head .t{font-weight:400}
+footer{max-width:1248px;margin:auto;padding:0 24px 32px}footer details{background:var(--card);border-radius:16px;padding:18px 20px;font-size:15px}footer p{margin-top:12px}footer summary{font-size:16px}
+#dock{display:none}
+@media(max-width:480px){.fr{grid-template-columns:44px minmax(0,1.45fr) minmax(0,1fr) minmax(0,1fr) 32px;gap:6px}.fr select{padding:0 2px}}
+@media(max-width:860px){
+header{padding:0 16px;min-height:54px;gap:12px}#inst{font-size:14px;padding:6px 14px}
+nav{position:fixed;inset:auto 0 0;z-index:4;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding-bottom:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px))}
+nav a,nav a:hover{flex-direction:column;justify-content:center;gap:2px;min-height:60px;padding:0;font-size:13px;color:var(--mut)}nav a[aria-current]{background:none;color:var(--txt)}
+main{padding:12px}.view{gap:12px}.in{gap:12px}.view>h2{padding:8px 4px 0;font-size:28px}.view>p{padding-inline:4px}
+.top{grid-template-columns:minmax(0,1fr);gap:12px}.out{position:static;order:-1;padding:18px}.card{padding:16px}
+#art{max-height:250px}#scene{margin:0 -18px;height:300px}
+.tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+.r{grid-template-columns:minmax(0,1fr) auto auto;gap:6px 12px;padding:9px 8px}.r .n{grid-area:1/1}.r .x{grid-row:1}.r .b{grid-area:2/1/3/4;height:8px}.head .b{display:none}
+.list{padding:8px}
+footer{padding:0 12px 150px}
+#dock{display:flex;justify-content:space-between;align-items:center;gap:12px;position:fixed;inset:auto 12px calc(70px + var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)));z-index:3;background:var(--btn);color:#fff;border-radius:16px;padding:9px 18px;font-weight:600;text-align:left;box-shadow:0 4px 14px #0004}#dock b{font-size:24px;font-weight:800;white-space:nowrap}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:auto}}
+</style></head><body>
+<header><h1>Costo stampa</h1>
+<nav aria-label="Sezioni">
+<a href="#calcola"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg>Calcola</a>
+<a href="#stampe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg>Stampe</a>
+<a href="#stampanti"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 8h16M12 8v3.5M8 17h8"/></svg>Stampanti</a>
+<a href="#paesi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg>Paesi</a>
+</nav><button id="inst" hidden></button></header>
+<main>
+<div class="view" id="v-calcola"><div class="top">
+<div class="in">
+<div class="card"><h2>Filamento</h2>
+<div><input type="file" id="file"><label for="file" class="btn">Leggi un file di Bambu Studio</label>
+<p class="hint" id="fmsg" role="status" style="margin-top:8px">File già affettato: .gcode.3mf o .gcode. Oppure scrivi i dati a mano.</p></div>
+<div id="fils" role="group" aria-label="Filamenti"></div>
+<button id="add">Aggiungi un filamento</button></div>
+<div class="card"><h2>Stampante e durata</h2><div class="f">
+<label class="wide">Stampante<select id="pr"></select></label>
+<label>Ore<input id="h" inputmode="decimal"></label><label>Minuti<input id="m" inputmode="decimal"></label>
+</div></div>
+<div class="card"><h2>Corrente</h2><div class="f">
+<label class="wide">Paese<select id="cc"></select></label>
+<label><span>Prezzo, <span class="cu"></span> al kWh</span><input id="kwh" inputmode="decimal"></label>
+<label>Valuta<select id="cur"></select></label>
+</div><p class="hint" id="src"></p></div>
+<div class="card"><h2>Lavoro a mano</h2><div class="f">
+<label>Togliere i supporti (min)<input id="sup" inputmode="decimal"></label>
+<label>Montaggio (min)<input id="asm" inputmode="decimal"></label>
+<label><span>La tua ora, in <span class="cu"></span></span><input id="rate" inputmode="decimal"></label>
+<label><span>Viti e pezzi, in <span class="cu"></span></span><input id="ext" inputmode="decimal"></label>
+</div><p class="hint" id="lab"></p></div>
+<details id="det" class="card" style="display:block"><summary>Prezzo di vendita e altri costi</summary><div class="f">
+<label>Ricarico per la vendita (%)<input id="mk" inputmode="decimal"></label>
+<label>Copie<input id="copies" inputmode="numeric"></label>
+<label>Spurgo e scarti in più (g)<input id="purge" inputmode="decimal"></label>
+<label>Stampe che falliscono (%)<input id="fail" inputmode="decimal"></label>
+<label><span>Usura, <span class="cu"></span> all'ora</span><input id="wear" inputmode="decimal"></label>
+<label>Consumo misurato da te (W)<input id="watt" inputmode="decimal" placeholder="automatico"></label>
+</div></details>
+</div>
+<div class="out">
+<div><div id="what"></div><div id="tot" aria-live="polite"></div></div>
+<svg id="art" viewBox="28 0 404 300" role="img" aria-label="Vaso stampato a strati: gli strati mostrano le parti del costo"></svg>
+<div id="scene" hidden><canvas id="c3" role="img" aria-label="Stampante 3D con un vaso in stampa. Gli strati hanno i colori dei filamenti, quelli gialli in cima sono la corrente."></canvas></div>
+<div id="parts" hidden></div>
+<p id="sell" hidden></p>
+<p id="calc"></p>
+<form id="save"><label>Nome della stampa<input id="name" maxlength="60" autocomplete="off" placeholder="Per esempio: vaso soggiorno"></label><button>Salva</button></form>
+<div id="acts"><button id="quote">Preventivo per il cliente</button><button id="copy">Copia i miei costi</button></div>
+<p id="qmsg" role="status" hidden></p>
+</div></div></div>
+<div class="view" id="v-stampe" hidden><h2>Le tue stampe</h2><p id="snote" role="status"></p><div id="slist" class="card" style="gap:0"></div></div>
+<div class="view" id="v-stampanti" hidden><h2>Con ogni Bambu Lab</h2><p id="pnote"></p><div id="plist" class="card list" style="gap:2px"></div></div>
+<div class="view" id="v-paesi" hidden><h2>In ogni paese</h2><p id="cnote"></p>
+<div class="tools card" style="max-width:none"><label>Cerca un paese<input id="q" type="search" autocomplete="off"></label><label>Ordine<select id="ord"><option value="hi">Dal più caro</option><option value="lo">Dal meno caro</option><option value="az">A–Z</option></select></label></div>
+<div id="clist" class="card list" style="gap:2px"></div><button id="more"></button></div>
+</main>
+<button id="dock"><span id="dn"></span><b id="dt"></b></button>
+<footer><details><summary>Da dove vengono i dati</summary>
+<p><b>Corrente:</b> per 43 paesi sono prezzi per le famiglie, tasse incluse: <a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table">Eurostat</a>, primo semestre 2026; <a href="https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges">Ofgem</a> per il Regno Unito, da gennaio 2027; ElCom 2027 per la Svizzera; <a href="https://www.spgroup.com.sg/our-services/utilities/tariff-information">SP Group</a> per Singapore; <a href="https://www.eia.gov/electricity/monthly/">EIA</a> per gli Stati Uniti, imposte locali escluse. Per gli altri trovi scritto «stima»: parto dal prezzo per le aziende del 2019 della <a href="https://data.worldbank.org/">Banca Mondiale</a> (Doing Business, CC BY 4.0) o dai paesi vicini. Dati convertiti in euro. Per un conto esatto inserisci la tariffa della tua bolletta.</p>
+<p><b>Stampanti:</b> consumi medi del wiki Bambu Lab, ripresi da <a href="https://www.printsellertools.com/bambu-power-consumption/">PrintSellerTools</a> e <a href="https://3dcalculators.com/blog/3d-printer-power-consumption-by-model">3DCalculators</a>. Per P2S e X2D sono valori a regime, quindi un po' alti. Con «stima» il dato per quel modello o materiale non è pubblicato.</p>
+<p><b>Filamento:</b> i prezzi iniziali sono indicativi e uguali in tutti i paesi: scrivi quanto hai pagato la tua bobina.</p>
+<p><b>Cambi:</b> Banca centrale europea, 28 dicembre 2026. Non si aggiornano da soli.</p>
+<p>App indipendente, non collegata a Bambu Lab, che resta titolare dei propri marchi.</p><p><b>Privacy:</b> i calcoli e i file che apri restano sul tuo dispositivo. Le stampe salvate stanno sul dispositivo e si cancellano togliendo l’app o i dati del browser.</p></details></footer>
+<script src="pwa.js"></script>
+<script>{
+const $=i=>document.getElementById(i);
+// id, nome, watt medi per materiale; est = nessun dato pubblicato
+const P=[['a1mini','A1 mini',{PLA:80,PETG:75}],['a1','A1',{PLA:95,ABS:200,PC:150}],['a2l','A2L',{PLA:145}],['p1p','P1P',{PLA:110,ABS:170,PC:160}],['p1s','P1S',{PLA:105,ABS:140,PC:135}],['p2s','P2S',{PLA:200}],['p3c','P3C',{PLA:200},1],['x1c','X1 / X1 Carbon',{PLA:105,ABS:150,PC:135}],['x1e','X1E',{PLA:185,ABS:260,PC:230}],['x2d','X2D',{PLA:250,PC:550}],['h2s','H2S',{PLA:200,PETG:180,PC:330}],['h2d','H2D',{PLA:197,PETG:150,PC:395}],['h2dpro','H2D Pro',{PLA:197,PETG:150,PC:395},1],['h2c','H2C',{PLA:200,PETG:193,PC:294}],['h3c','H3C',{PLA:200},1]];
+// materiale: €/kg indicativi, colonna dei watt
+const M={PLA:[20,'PLA'],PETG:[20,'PETG'],TPU:[35,'TPU'],ABS:[22,'ABS'],ASA:[28,'ABS'],PC:[38,'PC'],PA:[50,'PC','PA (nylon)']};
+const FX={EUR:1,USD:1.0677,GBP:.83538,CHF:.9237,JPY:173.58,CZK:24.518,DKK:7.4747,HUF:365.85,PLN:4.443,RON:5.3487,SEK:11.2335,ISK:135.6,NOK:10.6288,TRY:55.1446,AUD:1.6424,BRL:6.0621,CAD:1.5321,CNY:7.1355,HKD:8.3699,IDR:19696.93,ILS:3.55,INR:99.8255,KRW:1430.08,MXN:21.3089,MYR:4.4496,NZD:1.9853,PHP:68.815,SGD:1.3892,THB:36.345,ZAR:19.0743};
+// EUR per kWh. K: tariffe ufficiali per le famiglie (Eurostat nrg_pc_204 I sem. 2026; GB Ofgem dal 1/1/2027; CH ElCom 2027 + IVA; SG SP Group; US EIA)
+const K=`AL.1190 AT.3260 BA.0995 BE.3575 BG.1341 CH.3101 CY.2688 CZ.2884 DE.3618 DK.2375 EE.2118 ES.2509 FI.2694 FR.2485 GB.3913 GE.0731 GR.2401 HR.1816 HU.1139 IE.3871 IS.2076 IT.3142 LI.2988 LT.2162 LU.2023 LV.2415 MD.1872 ME.1039 MK.1168 MT.1268 NL.2440 NO.1993 PL.2999 PT.2367 RO.2836 RS.1197 SE.3062 SG.2243 SI.2118 SK.1985 TR.0657 US.1706 XK.0869`;
+// E: stime dal prezzo per le aziende 2019 (Banca Mondiale, IC.ELC.PRI.KH.DB1619) o da paesi vicini
+const E=`AD.2832 AE.1021 AF.1686 AG.4205 AM.0721 AO.0347 AR.1012 AU.1911 AW.2027 AZ.0450 BB.2491 BD.0908 BF.2229 BH.0562 BI.1620 BJ.1939 BM.2027 BN.0468 BO.1639 BR.1639 BS.2669 BT.0553 BW.1527 BY.1377 BZ.2117 CA.1152 CD.0937 CF.0983 CG.0759 CI.1180 CL.0955 CM.1592 CN.1367 CO.1864 CR.1349 CU.2027 CV.2463 DJ.2454 DM.3447 DO.1883 DZ.0197 EC.1115 EG.0908 ER.2051 ET.0337 FJ.2042 FM.3877 GA.1789 GD.2894 GH.2210 GM.1892 GN.1901 GQ.1630 GT.1883 GW.2557 GY.3072 HK.1508 HN.1948 HT.1976 ID.1021 IL.1105 IN.1705 IQ.0796 IR.0487 JM.2473 JO.2304 JP.1986 KE.2032 KG.0337 KH.1705 KI.3868 KM.2632 KN.2866 KP.1474 KR.1068 KW.0066 KY.2027 KZ.0412 LA.1236 LB.1218 LC.3006 LK.1620 LR.3653 LS.1302 LY.1180 MA.1161 MC.2832 MG.1058 MH.3803 ML.1330 MM.0759 MN.0524 MO.1508 MR.1648 MU.1920 MV.3690 MW.1611 MX.1545 MY.1124 MZ.0899 NA.1414 NE.1995 NG.1115 NI.3128 NP.1124 NR.3611 NZ.1124 OM.0562 PA.2379 PE.1826 PG.2707 PH.1695 PK.2032 PR.2276 PS.1648 PW.3006 PY.0618 QA.0347 RU.0787 RW.1283 SA.0693 SB.6706 SC.3006 SD.0225 SL.1686 SM.1452 SN.1705 SO.1608 SR.0674 SS.2061 ST.1714 SV.1826 SY.0731 SZ.1545 TD.1986 TG.1648 TH.1283 TJ.0590 TL.2192 TM.0450 TN.0721 TO.3390 TT.0618 TV.3611 TW.1474 TZ.1180 UA.0599 UG.1583 UY.1564 UZ.0487 VA.2832 VC.3241 VE.1611 VN.1171 VU.3578 WS.3606 YE.0899 ZA.1508 ZM.0431 ZW.1161`;
+const dn=new Intl.DisplayNames('it',{type:'region'}),cn=new Intl.DisplayNames('it',{type:'currency'});
+const list=(t,est)=>t.split(' ').map(s=>({c:s.slice(0,2),u:+s.slice(2),est}));
+const C=list(K,0).concat(list(E,1)).map(o=>({...o,n:dn.of(o.c)})).sort((a,b)=>a.n.localeCompare(b.n,'it'));
+const D={pr:'a1',cc:'IT',h:'3',m:'30',kwh:'',cur:'EUR',mk:'0',copies:'1',purge:'0',fail:'0',wear:'0',watt:'',sup:'0',asm:'0',rate:'10',ext:'0'};
+const num=v=>{v=String(v).trim().replace(/\s/g,'');if(v.includes(','))v=v.replace(/\./g,'').replace(',','.');const n=parseFloat(v);return n>0&&isFinite(n)?n:0};
+const txt=(n,d=2)=>String(+n.toFixed(d)).replace('.',',');
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const esc=v=>String(v).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const F0=()=>({mat:'PLA',g:'60',price:'20',col:'#00ae42'});
+let paint3=null,last3=null;
+let S={...D,fil:[F0()],prices:{}},all=false;
+// carica uno stato salvato, anche della prima versione (un solo filamento)
+function load(s){if(!s||typeof s!='object')return;const n={...D,fil:[],prices:{}};
+  for(const k in D)if(typeof s[k]=='string')n[k]=s[k];
+  if(typeof s.rate!='string')n.rate=txt(10*(FX[n.cur]||1));
+  const src=Array.isArray(s.fil)?s.fil:s.g!==undefined?[{mat:s.mat,g:s.g,price:s.price,col:'#ffffff'}]:[];
+  for(const f of src.slice(0,16))if(f&&M[f.mat])n.fil.push({mat:f.mat,g:String(f.g??''),price:String(f.price??''),col:/^#[0-9a-f]{6}$/i.test(f.col)?f.col:'#ffffff'});
+  if(!n.fil.length)n.fil=[F0()];
+  for(const k in M)if(+s.prices?.[k]>0)n.prices[k]=+s.prices[k];
+  if(!P.some(p=>p[0]==n.pr))n.pr=D.pr;if(!C.some(c=>c.c==n.cc))n.cc=D.cc;if(!FX[n.cur])n.cur=D.cur;S=n}
+const mats=()=>[...new Set(S.fil.map(f=>f.mat))];
+const priceOf=m=>txt((S.prices[m]??M[m][0])*FX[S.cur]);
+const money=v=>new Intl.NumberFormat('it-IT',{style:'currency',currency:S.cur,...(v>0&&v<.1?{minimumFractionDigits:3,maximumFractionDigits:3}:{})}).format(v);
+const rate=u=>u*FX[S.cur];
+// con più materiali vale quello che consuma di più
+const watt=p=>mats().map(m=>watt1(p,m)).sort((a,b)=>b[0]-a[0])[0];
+function watt1(p,m){const t=p[2],k=M[m][1];
+  if(t[k])return[t[k],!!p[3]];
+  if(k=='ABS')return[Math.round(t.PLA*1.45),true];
+  if(k=='PC')return[Math.round(t.PLA*1.5),true];
+  return[t.PLA,true]}
+function cost(w,tar){const n=Math.max(1,Math.round(num(S.copies))),h=(num(S.h)+num(S.m)/60)*n,g1=S.fil.reduce((a,f)=>a+num(f.g),0),e1=S.fil.reduce((a,f)=>a+num(f.g)*num(f.price),0)/1000,g=(g1+num(S.purge))*n,f=1/(1-Math.min(num(S.fail),90)/100);
+  const fil=(e1+num(S.purge)*(g1?e1/g1:num(S.fil[0].price)/1000))*n*f,el=w/1000*h*tar*f,we=num(S.wear)*h*f,ls=num(S.sup)/60*num(S.rate)*n,la=num(S.asm)/60*num(S.rate)*n,ex=num(S.ext)*n;return{fil,el,we,ls,la,ex,mach:fil+el+we,t:fil+el+we+ls+la+ex,h,g,n,kwh:w/1000*h*f}}
+const country=()=>C.find(c=>c.c==S.cc),printer=()=>P.find(p=>p[0]==S.pr);
+const tariff=()=>S.kwh!==''?num(S.kwh):rate(country().u);
+const myWatt=()=>S.watt!==''?[num(S.watt),false]:watt(printer());
+// tutte le voci di spesa, nell'ordine in cui si mostrano
+const items=c=>[['Filamento',c.fil,S.fil[0].col],['Corrente',c.el,'#ffcf1f'],['Usura',c.we,'#ff8fb1'],['Supporti',c.ls,'#5cb8ff'],['Montaggio',c.la,'#b79bff'],['Viti e pezzi',c.ex,'#c9d1d4']].filter(q=>q[1]>0);
+// il vaso mostra solo ciò che fa la macchina
+function vase(c){const N=40,parts=[['Filamento',c.fil,'#fff'],['Corrente',c.el,'#ffe14a'],['Usura',c.we,'#ff8fb1']].filter(p=>p[1]>0);
+  const tg=S.fil.reduce((a,f)=>a+num(f.g),0),colAt=q=>{let a=0;for(const f of S.fil){a+=num(f.g);if(q*tg<a)return f.col}return S.fil.at(-1).col};
+  let o='<path d="M28 15H432" stroke="#6d7a7f" stroke-width="5"/><rect x="30" y="278" width="230" height="10" rx="3" fill="#7d8a8f"/>',i=0,ly=999,sum=0;
+  if(c.mach>0)parts.forEach((p,j)=>{sum+=p[1];const left=parts.length-1-j,end=j==parts.length-1?N:Math.min(N-left,Math.max(i+1,Math.round(sum/c.mach*N))),a=i;
+    for(;i<end;i++){const y=275-i*5.4,w=52+30*Math.sin(i/N*4.6+.35);const l=(c,k)=>`<line x1="${145-w}" x2="${145+w}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="${k}" stroke-linecap="round"/>`;
+      o+=p[0]=='Filamento'?l('#ffffff70',5.4)+l(colAt((i-a+.5)/(end-a)),4.2):l(p[2],4.4)}
+    const mid=275-(a+end-1)/2*5.4,y=Math.min(mid,ly-52);ly=y;
+    o+=`<path d="M238 ${mid}H262L276 ${y}H284" fill="none" stroke="${p[2]}" stroke-width="1.5"/><text x="292" y="${y-3}">${p[0]}, ${Math.round(p[1]/c.t*100)}%</text><text class="v" x="292" y="${y+20}">${money(p[1])}</text>`});
+  const wt=52+30*Math.sin(4.95),x=145+wt*.5;
+  return o+`<path d="M${x-20} 8h40v26l-13 9-4 8h-6l-4-8-13-9z" fill="#aeb9bd"/><path d="M${x} 0v8" stroke="#fff" stroke-width="5"/>`}
+const row=(id,name,note,c,max,on)=>`<button class="r" data-id="${id}" aria-pressed="${on}"><span class="n">${name}${note?`<small>${note}</small>`:''}</span><span class="b"><i style="width:${max?c.el/max*100:0}%"></i></span><span class="x">${money(c.el)}</span><span class="x t">${money(c.t)}</span></button>`;
+const head='<div class="r head"><span class="n"></span><span class="b"></span><span class="x">Corrente</span><span class="x t">Totale</span></div>';
+function draw(){
+  const co=country(),p=printer(),tar=tariff(),[w,we]=myWatt(),c=cost(w,tar);
+  document.querySelectorAll('.cu').forEach(e=>e.textContent=S.cur);
+  $('kwh').placeholder=txt(rate(co.u),3);
+  $('src').textContent=S.kwh!==''?'Stai usando la tua tariffa. Svuota il campo della corrente per tornare al prezzo del paese.':`Corrente in ${co.n}: ${txt(rate(co.u),3)} ${S.cur} al kWh, ${co.est?'stima, può essere lontana dal prezzo vero':'prezzo per le famiglie'}. Scrivi la tua tariffa se la conosci.`;
+  $('what').textContent=`${c.n>1?c.n+' copie':'Una stampa'} in ${mats().join(' + ')} con ${p[1]}, ${co.n}`;
+  $('tot').textContent=$('dt').textContent=money(c.t);$('dn').textContent=`${p[1]}, ${co.n}`;$('art').innerHTML=vase(c);
+  $('parts').innerHTML=items(c).map(q=>`<div><i style="background:${q[2]}"></i>${q[0]}, ${Math.round(q[1]/c.t*100)}%<b>${money(q[1])}</b></div>`).join('');
+  const mi=(num(S.sup)+num(S.asm))*c.n;$('lab').textContent=mi?`${txt(mi,0)} minuti di lavoro${c.n>1?` per ${c.n} copie`:''}: ${money(c.ls+c.la)}.`:'Minuti e pezzi per una copia. Scrivi quanto vale un’ora del tuo tempo.';
+  last3=c;paint3?.(c);
+  const mk=num(S.mk);$('sell').hidden=!mk;$('sell').textContent=`Da vendere a ${money(c.t*(1+mk/100))}, guadagno ${money(c.t*mk/100)}`;drawSaved();
+  const warm=['a1mini','a2l'].includes(S.pr)&&mats().some(m=>['ABS','PC'].includes(M[m][1]));
+  $('calc').textContent=`${txt(c.g,1)} g di filamento, ${txt(c.h,1)} ore a ${txt(w,0)} W${we?' (stima)':''}: ${txt(c.kwh,2)} kWh${num(S.fail)?', errori compresi':''}.${warm?' Attenzione: il piatto arriva solo a 80 °C, non basta per tutti i materiali scelti.':''}`;
+  const pl=P.map(q=>{const[a,e]=watt(q);return{q,a,e,c:cost(a,tar)}}).sort((a,b)=>a.a-b.a),pm=Math.max(...pl.map(x=>x.c.el));
+  $('pnote').textContent='Barre: costo della corrente a parità di ore e grammi. Tocca una stampante per usarla.';
+  $('plist').innerHTML=head+pl.map(x=>row(x.q[0],x.q[1],`${x.a} W${x.e?', stima':''}`,x.c,pm,x.q[0]==S.pr)).join('');
+  const cl=C.map(k=>({k,c:cost(w,rate(k.u))})),cm=Math.max(...cl.map(x=>x.c.el)),q=norm($('q').value.trim()),o=$('ord').value;
+  let l=cl.filter(x=>norm(x.k.n).includes(q));if(o!='az')l.sort((a,b)=>o=='hi'?b.k.u-a.k.u:a.k.u-b.k.u);
+  const tot=l.length,cut=!all&&!q&&tot>20;
+  if(cut){const s=l.find(x=>x.k.c==S.cc);l=l.slice(0,20);if(!l.includes(s))l.push(s)}
+  $('cnote').textContent=`${C.length} paesi e territori con ${p[1]}. Barre: costo della corrente al prezzo di ogni paese. Tocca un paese per usarlo.`;
+  $('clist').innerHTML=l.length?head+l.map(x=>row(x.k.c,x.k.n,`${txt(rate(x.k.u),3)} ${S.cur}/kWh${x.k.est?', stima':''}`,x.c,cm,x.k.c==S.cc)).join(''):'<p>Nessun paese con questo nome.</p>';
+  $('more').hidden=!!q||tot<=20;$('more').textContent=all?'Mostra solo i primi 20':`Mostra tutti i ${tot} paesi`;
+  try{localStorage.setItem('costo-stampa',JSON.stringify(S))}catch{}
+}
+const fill=()=>{for(const k in D)$(k).value=S[k];rows()};
+function rows(){$('fils').innerHTML=`<div class="fr fh"><span></span><span>Filamento</span><span>Grammi</span><span>${S.cur}/kg</span><span></span></div>`+S.fil.map((f,i)=>`<div class="fr" data-i="${i}">
+<input type="color" data-k="col" id="fc${i}" value="${f.col}" aria-label="Colore del filamento ${i+1}">
+<select data-k="mat" id="fm${i}" aria-label="Materiale ${i+1}">${Object.keys(M).map(k=>`<option${k==f.mat?' selected':''}>${k}</option>`).join('')}</select>
+<input data-k="g" id="fg${i}" inputmode="decimal" value="${esc(f.g)}" aria-label="Grammi del filamento ${i+1}">
+<input data-k="price" id="fp${i}" inputmode="decimal" value="${esc(f.price)}" aria-label="Prezzo al kg del filamento ${i+1}">
+<button type="button" aria-label="Togli il filamento ${i+1}"${S.fil.length<2?' hidden':''}>×</button></div>`).join('')}
+function set(k,v){
+  if(k=='cur'){const r=FX[v]/FX[S.cur];for(const f of S.fil)f.price=txt(num(f.price)*r);for(const f of['wear','kwh','rate','ext'])if(S[f]!=='')S[f]=txt(num(S[f])*r,f=='kwh'?4:2)}
+  if(k=='cc')S.kwh='';if(k=='pr')S.watt='';
+  S[k]=v}
+$('pr').innerHTML=P.map(p=>`<option value="${p[0]}">${p[1]}</option>`).join('');
+$('cc').innerHTML=C.map(c=>`<option value="${c.c}">${c.n}</option>`).join('');
+$('cur').innerHTML=Object.keys(FX).map(k=>`<option value="${k}">${k}, ${cn.of(k)}</option>`).join('');
+for(const k in D)$(k).addEventListener('input',e=>{set(k,e.target.value);if(e.target.tagName=='SELECT')fill();draw()});
+$('fils').addEventListener('input',e=>{const f=S.fil[e.target.closest('.fr').dataset.i],k=e.target.dataset.k;f[k]=e.target.value;
+  if(k=='mat'){f.price=priceOf(f.mat);const id=e.target.id;rows();$(id).focus()}
+  if(k=='price'&&num(f.price))S.prices[f.mat]=num(f.price)/FX[S.cur];draw()});
+$('fils').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.fil.splice(b.closest('.fr').dataset.i,1);rows();draw();$('add').focus()});
+$('add').onclick=()=>{if(S.fil.length>15)return;const m=S.fil.at(-1).mat;S.fil.push({mat:m,g:'10',price:priceOf(m),col:['#ffffff','#ff6a13','#1c2326','#0a6cff','#f7c6d0'][(S.fil.length-1)%5]});rows();draw();$('fg'+(S.fil.length-1)).select()};
+// --- stampe salvate: account Claude se disponibile, altrimenti questo dispositivo
+const LK='costo-stampa-salvate';let saved=[],cloud=null,gone=null,err='';
+try{const a=JSON.parse(localStorage.getItem(LK));if(Array.isArray(a))saved=a}catch{}
+const keep=()=>{if(!cloud)try{localStorage.setItem(LK,JSON.stringify(saved))}catch{err='Questo browser non permette di salvare.'}};
+const day=t=>new Date(t).toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'});
+function drawSaved(){const l=[...saved].sort((a,b)=>b.at-a.at),sum=l.reduce((a,x)=>a+(+x.eur||0),0)*FX[S.cur];
+  $('snote').textContent=err||(gone?`Hai tolto «${gone.name}». `:l.length?`${l.length==1?'Una stampa salvata':l.length+' stampe salvate'}, ${money(sum)} in tutto. ${cloud?'Le ritrovi su tutti i dispositivi con il tuo account Claude.':'Sono salvate su questo dispositivo.'} Tocca un nome per riaprirla.`:'Ancora nessuna. Dai un nome alla stampa nella scheda Calcola e premi Salva: troverai qui la spesa di ognuna e il totale.');
+  if(gone&&!err){const b=document.createElement('button');b.textContent='Annulla';b.onclick=()=>{const x=gone;gone=null;put(x)};$('snote').append(b)}
+  $('slist').hidden=!l.length;$('slist').innerHTML=l.map(x=>`<div class="s" data-id="${esc(x.id)}"><button class="o">${esc(x.name)}<small>${esc(day(+x.at||0))}, ${esc(x.info)}</small></button><b>${money((+x.eur||0)*FX[S.cur])}</b><button class="d" aria-label="Togli ${esc(x.name)}">×</button></div>`).join('')}
+async function put(x){err='';saved=saved.filter(y=>y.id!=x.id).concat(x);keep();drawSaved();
+  if(cloud)try{await cloud.db.doc(cloud.path+'/'+x.id).set(x)}catch{saved=saved.filter(y=>y.id!=x.id);err='Non sono riuscito a salvare. Controlla la connessione e riprova.';drawSaved()}}
+async function del(x){err='';gone=x;saved=saved.filter(y=>y.id!=x.id);keep();drawSaved();
+  if(cloud)try{await cloud.db.doc(cloud.path+'/'+x.id).delete()}catch{gone=null;saved.push(x);err='Non sono riuscito a togliere la stampa. Riprova.';drawSaved()}}
+$('save').onsubmit=e=>{e.preventDefault();const c=cost(myWatt()[0],tariff()),name=$('name').value.trim()||$('what').textContent;gone=null;
+  put({id:'s'+Date.now(),at:Date.now(),name,eur:c.t/FX[S.cur],info:`${txt(c.g,1)} g ${mats().join(' + ')}, ${printer()[1]}, ${country().n}`,state:JSON.parse(JSON.stringify(S))});
+  $('name').value='';const b=$('save').querySelector('button');b.textContent='Salvata';setTimeout(()=>b.textContent='Salva',1800)};
+$('slist').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=saved.find(y=>y.id==b.closest('.s').dataset.id);if(!x)return;
+  if(b.className=='d')return del(x);
+  const pr=S.prices;load(x.state);S.prices=pr;fill();draw();location.hash='calcola'};
+(async()=>{try{const[db,user]=await Promise.all([window.claude?.use?.('db'),window.claude?.use?.('user')]);const id=db&&user&&await user.id();if(!id)return;
+  const path='data/users/'+id;let first=true;
+  db.collection(path).onSnapshot(async q=>{if(first&&q.metadata?.fromCache)return;const l=q.docs.map(d=>({...d.data(),id:d.id}));
+    if(first){first=false;const old=saved.filter(x=>!l.some(y=>y.id==x.id));cloud={db,path};saved=l;try{for(const x of old)await db.doc(path+'/'+x.id).set(x);localStorage.removeItem(LK)}catch{}if(old.length)return}
+    saved=l;drawSaved()},()=>{})}catch{}})();
+// --- installazione come app per computer
+function icon(){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle='#00ae42';x.beginPath();x.roundRect(12,12,232,232,52);x.fill();x.lineCap='round';x.lineWidth=11;
+  for(let i=0;i<12;i++){const w=34+22*Math.sin(i/12*4.6+.35),y=204-i*14;x.strokeStyle=i>9?'#ffe14a':'#fff';x.beginPath();x.moveTo(128-w,y);x.lineTo(128+w,y);x.stroke()}return c.toDataURL('image/png')}
+(async()=>{try{const d=await window.claude?.use?.('desktop');if(!d)return;if(d.app){d.app.dock.setIcon(icon()).catch(()=>{});return}
+  const b=$('inst'),show=t=>{b.hidden=!(t=='available'||t=='installed'&&d.install.open);b.textContent=t=='installed'?'Apri l’app installata':'Installa sul computer';b.onclick=()=>d.install[t=='installed'?'open':'request']().then(v=>{if(v=='installed')show(v);else if(v=='failed')b.textContent='Installazione non riuscita, riprova'}).catch(()=>{})};
+  show(await d.install.state())}catch{}})();
+$('q').oninput=$('ord').oninput=draw;$('more').onclick=()=>{all=!all;draw()};
+const pick=(box,k)=>$(box).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.id;set(k,id);fill();draw();$(box).querySelector(`[data-id="${id}"]`)?.focus({preventScroll:true})});
+pick('plist','pr');pick('clist','cc');
+window.riepilogo=()=>{const c=cost(myWatt()[0],tariff());return `${$('what').textContent}\n${items(c).map(q=>`${q[0]}: ${money(q[1])}`).join('\n')}\nTotale: ${money(c.t)}${num(S.mk)?`\nPrezzo di vendita: ${money(c.t*(1+num(S.mk)/100))}`:''}`};
+// preventivo: solo il prezzo finale, mai i costi
+window.preventivo=()=>{const c=cost(myWatt()[0],tariff());return ['Preventivo stampa 3D',$('name').value.trim(),`Materiale: ${mats().join(' + ')}`,c.n>1&&`Copie: ${c.n}`,c.ls>0&&'Rimozione dei supporti inclusa',c.la>0&&'Montaggio incluso',`Prezzo: ${money(c.t*(1+num(S.mk)/100))}`,`Data: ${day(Date.now())}`].filter(Boolean).join('\n')};
+$('quote').onclick=async()=>{const text=window.preventivo(),say=t=>{$('qmsg').hidden=false;$('qmsg').textContent=t+(num(S.mk)?'':' Attenzione: il ricarico è 0, quindi è il prezzo di costo. Lo cambi in «Prezzo di vendita e altri costi».')};
+  if(navigator.share)try{await navigator.share({title:'Preventivo stampa 3D',text});return say('Preventivo pronto.')}catch(e){if(e.name=='AbortError'||/cancel/i.test(e.message))return}
+  try{await navigator.clipboard.writeText(text);say('Preventivo copiato: incollalo in un messaggio.')}catch{say('Non sono riuscito a copiarlo.')}};
+$('copy').onclick=async()=>{let ok=1;
+  try{await navigator.clipboard.writeText(window.riepilogo())}catch{ok=0}
+  $('copy').textContent=ok?'Copiato':'Copia non riuscita';setTimeout(()=>$('copy').textContent='Copia i miei costi',1800)};
+const io=new IntersectionObserver(e=>$('dock').hidden=e.at(-1).isIntersecting);io.observe($('tot'));
+$('dock').onclick=()=>{if(view!='calcola')location.hash='calcola';scrollTo({top:0})};
+// --- scena 3D (three.js); se non parte resta il disegno
+function scene3(){
+  const T=THREE,cv=$('c3'),R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.0;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+  const sc=new T.Scene(),cam=new T.PerspectiveCamera(27,1,.1,60);
+  // riflessi: stanza buia con pannelli luminosi
+  const env=new T.Scene(),pan=(w,h,x,y,z,k)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(k,k,k),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);env.add(m)};
+  env.add(new T.Mesh(new T.BoxGeometry(20,20,20),new T.MeshBasicMaterial({color:0x30363a,side:T.BackSide})));
+  pan(5,8,-8,4,4,4.5);pan(2.5,8,9,3,2,4);pan(8,3,0,9,1,3.5);pan(5,2,2,3,9,1);
+  const pm=new T.PMREMGenerator(R);sc.environment=pm.fromScene(env,.03).texture;pm.dispose();
+  const key=new T.DirectionalLight(0xfff3e2,1.75);key.position.set(-3.5,6,6);key.target.position.set(0,1,0);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.radius=5;key.shadow.bias=-.0004;key.shadow.normalBias=.02;
+  Object.assign(key.shadow.camera,{left:-4,right:4,top:4.5,bottom:-3,near:1,far:18});sc.add(key,key.target);
+  const rim=new T.PointLight(0xdfeeff,1.3,7);rim.position.set(-1.3,3,-.9);sc.add(rim);
+  const mat=(c,ro,me,o)=>new T.MeshStandardMaterial({color:new T.Color(c).convertSRGBToLinear(),roughness:ro,metalness:me,...o});
+  const steel=mat(0xc9ced1,.22,1),dark=mat(0x24292c,.55,.25),black=mat(0x111415,.7,.1),brass=mat(0xd6a548,.3,1);
+  const mesh=(g,m,x=0,y=0,z=0,sh=true)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=sh;o.receiveShadow=true;return o};
+  const rr=(p,w,h,q)=>{const x=-w/2,y=-h/2;p.moveTo(x+q,y);p.lineTo(x+w-q,y);p.quadraticCurveTo(x+w,y,x+w,y+q);p.lineTo(x+w,y+h-q);p.quadraticCurveTo(x+w,y+h,x+w-q,y+h);p.lineTo(x+q,y+h);p.quadraticCurveTo(x,y+h,x,y+h-q);p.lineTo(x,y+q);p.quadraticCurveTo(x,y,x+q,y);return p};
+  const rb=(w,h,d,q,hole)=>{const b=.025,sh=rr(new T.Shape(),w-2*b,h-2*b,q);if(hole)sh.holes.push(rr(new T.Path(),hole[0],hole[1],hole[2]));const g=new T.ExtrudeGeometry(sh,{depth:d-2*b,bevelThickness:b,bevelSize:b,bevelSegments:3,curveSegments:10});g.translate(0,0,-d/2+b);return g};
+  const rod=(ra,l,m,x,y,z,ax)=>{const o=mesh(new T.CylinderGeometry(ra,ra,l,20),m,x,y,z);if(ax=='x')o.rotation.z=Math.PI/2;if(ax=='z')o.rotation.x=Math.PI/2;return o};
+  // piatto dorato ruvido
+  const tc=document.createElement('canvas');tc.width=tc.height=512;const tx=tc.getContext('2d');tx.fillStyle='#a9884f';tx.fillRect(0,0,512,512);
+  for(let i=0;i<26000;i++){const l=Math.random();tx.fillStyle=l>.5?`rgba(255,226,160,${l*.32})`:`rgba(50,34,10,${(1-l)*.3})`;tx.fillRect(Math.random()*512,Math.random()*512,1.6,1.6)}
+  const tex=new T.CanvasTexture(tc);tex.encoding=T.sRGBEncoding;tex.anisotropy=8;const bmp=new T.CanvasTexture(tc);bmp.anisotropy=8;
+  const bed=new T.Group();
+  const sheet=mesh(new T.BoxGeometry(2.9,.03,2.8),[dark,dark,mat(0xffffff,.5,.45,{map:tex,bumpMap:bmp,bumpScale:.006}),dark,dark,dark],0,-.015,0);
+  bed.add(sheet,mesh(new T.BoxGeometry(2.82,.1,2.72),black,0,-.085,0),mesh(rb(.5,.06,.05,.02),dark,0,-.03,1.42));sc.add(bed);
+  // vaso a spirale, uno strato per volta
+  const N=58,Q=5,SEG=144,H=2.05,rad=t=>.44+.3*Math.sin(t*4.1+.35)*(1-.12*t)+.06*t,lob=(t,a)=>1+.055*Math.cos(9*(a+t*1.15));
+  const pos=[],idx=[],J=N*Q+1;
+  for(let j=0;j<J;j++){const k=j%Q/Q,t=j/(J-1),b=.011*Math.sqrt(Math.max(0,1-(2*k-1)**2));for(let i=0;i<SEG;i++){const a=i/SEG*Math.PI*2,q=rad(t)*lob(t,a)+b;pos.push(Math.cos(a)*q,t*H,Math.sin(a)*q)}}
+  for(let j=0;j<J-1;j++)for(let i=0;i<SEG;i++){const a=j*SEG+i,b=j*SEG+(i+1)%SEG,c=a+SEG,d=b+SEG;idx.push(a,c,b,b,c,d)}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();
+  const col=new T.BufferAttribute(new Float32Array(pos.length),3);g.setAttribute('color',col);
+  bed.add(mesh(g,new T.MeshPhysicalMaterial({vertexColors:true,roughness:.42,clearcoat:.3,clearcoatRoughness:.35,side:T.DoubleSide})));
+  // supporti ad albero e viti: compaiono se c'è quel lavoro
+  const sup=new T.Group(),bolts=new T.Group(),sm=mat(0xdfe5e2,.6,0);
+  [.15,.95,2.1,2.9,3.7,4.5,5.4].forEach((a,i)=>{const t=.56+i%3*.05,q=rad(t)*.99,R0=1.02+i%2*.1,p=(q,y)=>new T.Vector3(Math.cos(a)*q,y,Math.sin(a)*q);
+    const cu=new T.CatmullRomCurve3([p(R0,0),p(R0*.98,t*H*.45),p((R0+q)/2,t*H*.8),p(q,t*H)]);sup.add(mesh(new T.TubeGeometry(cu,24,.034,10),sm),mesh(new T.CylinderGeometry(.05,.13,.05,20),sm,Math.cos(a)*R0,.025,Math.sin(a)*R0))});
+  [[-1.15,1.05,.4],[-.8,1.18,2],[.95,1.12,1.1],[1.2,.85,2.7]].forEach(([x,z,a])=>{const b=new T.Group(),k=mesh(new T.CylinderGeometry(.07,.07,.08,24),steel,0,0,0),h=mesh(new T.CylinderGeometry(.036,.036,.02,6),black,0,.036,0,false),l=mesh(new T.CylinderGeometry(.034,.034,.26,16),steel,0,-.16,0);b.add(k,h,l);b.rotation.set(0,a,Math.PI/2,'YXZ');b.position.set(x,.07,z);bolts.add(b)});
+  bed.add(sup,bolts);
+  // testina
+  const head=new T.Group(),shell=mat(0x3a4145,.38,.2);
+  head.add(mesh(rb(.62,.72,.5,.09),shell,0,.62,0),mesh(rb(.44,.3,.04,.05),black,0,.72,.26),mesh(new T.CircleGeometry(.1,32),mat(0x00ae42,.4,.1),0,.72,.285,false),mesh(new T.BoxGeometry(.3,.12,.3),steel,0,.22,0),mesh(new T.CylinderGeometry(.075,.075,.06,6),brass,0,.135,0),mesh(new T.CylinderGeometry(.07,.018,.1,24),brass,0,.055,0));
+  const tube=new T.CatmullRomCurve3([new T.Vector3(0,.95,0),new T.Vector3(0,1.25,-.05),new T.Vector3(.25,1.45,-.45),new T.Vector3(.8,1.3,-1)]);
+  const ptfe=mesh(new T.TubeGeometry(tube,40,.028,10),new T.MeshPhysicalMaterial({color:0xf3f6f7,roughness:.25,transparent:true,opacity:.75}));head.add(ptfe);sc.add(head);
+  // due corpi macchina: chiuso (P, X, H) e aperto (A)
+  const box=new T.Group(),body=mat(0x596166,.42,.55),inner=mat(0x1b2022,.8,.1),W=3.75,Y=1.42,HH=4.1;
+  box.add(mesh(rb(W+.35,HH+.35,.16,.2,[W-.25,HH-.45,.12]),body,0,Y,1.9,false),mesh(new T.PlaneGeometry(W,HH),inner,0,Y,-1.8,false));
+  for(const d of[-1,1]){const p=mesh(new T.PlaneGeometry(3.7,HH),inner,d*W/2,Y,.05,false);p.rotation.y=-d*Math.PI/2;box.add(p,mesh(new T.BoxGeometry(.08,HH+.3,3.7),body,d*(W/2+.1),Y,0,false),rod(.045,HH-.3,steel,d*1.55,Y,-1.6),rod(.04,3.3,steel,d*1.66,H+.75,0,'z'))}
+  const fl=mesh(new T.PlaneGeometry(W,3.7),inner,0,Y-HH/2+.02,.05,false);fl.rotation.x=-Math.PI/2;box.add(fl,mesh(new T.BoxGeometry(W+.28,.08,3.7),body,0,Y+HH/2+.12,0,false),mesh(new T.BoxGeometry(.03,2.4,.06),new T.MeshBasicMaterial({color:0xf4fbff}),-1.84,1.7,1.35,false));
+  const gx=new T.Group();gx.add(rod(.04,3.3,steel,0,H+.62,-.3,'x'),rod(.04,3.3,steel,0,H+.88,-.3,'x'));for(const d of[-1,1])gx.add(mesh(rb(.22,.5,.4,.04),dark,d*1.6,H+.75,-.2));box.add(gx);
+  const open=new T.Group(),wh=mat(0xd5d9da,.45,.1);
+  open.add(mesh(rb(2.5,.36,3.1,.1),wh,0,-.42,0),mesh(rb(3.9,.42,.62,.12),wh,0,-.41,-.75),mesh(rb(3.95,.2,.4,.08),wh,0,3.5,-.75));
+  for(const d of[-1,1])open.add(mesh(rb(.3,3.9,.36,.08),wh,d*1.8,1.6,-.75),mesh(rb(.4,.62,.5,.07),dark,d*1.8,H+.72,-.7));
+  open.add(mesh(rb(3.5,.26,.2,.05),mat(0x8d969a,.35,.8),0,H+.72,-.5),mesh(rb(.7,.3,.03,.03),black,.75,-.42,1.56));
+  sc.add(box,open);
+  const sh=mesh(new T.PlaneGeometry(14,14),new T.ShadowMaterial({opacity:.35}),0,-.72,0,false);sh.rotation.x=-Math.PI/2;sc.add(sh);
+  // vista, movimento, colori
+  let az=.32,mode='',until=0,run=0,ph=1.1,prev=0;const calm=matchMedia('(prefers-reduced-motion:reduce)');
+  const place=()=>{const q=rad(1)*lob(1,ph),x=Math.cos(ph)*q,z=Math.sin(ph)*q;if(mode=='open'){bed.position.z=.12-z;head.position.set(x,H+.012,.12)}else{bed.position.z=0;head.position.set(x,H+.012,z);gx.position.z=z}};
+  const render=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;const as=w/h,di=(mode=='box'?12.6:11.4)*Math.max(1,1.02/as);cam.aspect=as;cam.position.set(Math.sin(az)*di,2.7,Math.cos(az)*di);cam.lookAt(0,mode=='box'?1.2:1.35,0);cam.updateProjectionMatrix();place();R.render(sc,cam)};
+  const tick=t=>{run=0;const dt=Math.min(50,t-prev);prev=t;if(t<until){ph+=dt*.0011*Math.min(1,(until-t)/900);run=requestAnimationFrame(tick)}render()};
+  const go3=ms=>{if(ms&&!calm.matches)until=performance.now()+ms;if(!run){prev=performance.now();run=requestAnimationFrame(tick)}};
+  const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.setSize(w,h,false);render()};
+  const ro=new ResizeObserver(size);ro.observe(cv);
+  let dx=null;cv.addEventListener('pointerdown',e=>{dx=e.clientX;cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointermove',e=>{if(dx===null)return;az=Math.max(-.6,Math.min(.6,az-(e.clientX-dx)*.006));dx=e.clientX;go3()});
+  for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>dx=null);
+  const swap=on=>{$('scene').hidden=$('parts').hidden=!on;$('art').style.display=on?'none':''};
+  cv.addEventListener('webglcontextlost',()=>{paint3=null;swap(false)});
+  paint3=c=>{const m=['a1mini','a1','a2l'].includes(S.pr)?'open':'box',mv=m!=mode;mode=m;open.visible=m=='open';box.visible=m=='box';rim.visible=m=='box';sup.visible=c.ls>0;bolts.visible=c.la+c.ex>0;
+    const tg=S.fil.reduce((a,f)=>a+num(f.g),0),at=q=>{let a=0;for(const f of S.fil){a+=num(f.g);if(q*tg<a)return f.col}return S.fil.at(-1).col};
+    const we=c.we>0?Math.max(1,Math.round(c.we/c.mach*N)):0,el=c.el>0?Math.max(1,Math.round(c.el/c.mach*N)):0,nf=Math.max(0,N-we-el),k=new T.Color();
+    for(let j=0;j<J;j++){const l=Math.min(N-1,Math.floor(j/Q));k.set(l<nf?at((l+.5)/nf):l<nf+el?'#ffcf1f':'#ff8fb1').convertSRGBToLinear();for(let i=0;i<SEG;i++)col.setXYZ(j*SEG+i,k.r,k.g,k.b)}
+    col.needsUpdate=true;go3(mv?6000:1500)};
+  swap(true);size();if(last3)paint3(last3)}
+{const l=document.createElement('script');l.src='three.min.js';l.onload=()=>{try{scene3()}catch(e){paint3=null;console.error(e);$('scene').hidden=$('parts').hidden=true;$('art').style.display=''}};document.head.append(l)}
+const V=['calcola','stampe','stampanti','paesi'];let view;
+function go(){const h=location.hash.slice(1);view=V.includes(h)?h:V[0];for(const v of V)$('v-'+v).hidden=v!=view;
+  document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
+addEventListener('hashchange',go);go();
+// --- lettura dei file di Bambu Studio (zip letto a mano, niente librerie) ---
+async function unzip(buf,want){const v=new DataView(buf),u=new Uint8Array(buf),td=new TextDecoder();let e=buf.byteLength-22;
+  while(e>=0&&v.getUint32(e,true)!=0x06054b50)e--;if(e<0)throw 0;
+  let n=v.getUint16(e+10,true),o=v.getUint32(e+16,true);
+  while(n--){const nl=v.getUint16(o+28,true),name=td.decode(u.subarray(o+46,o+46+nl));
+    if(name==want){const l=v.getUint32(o+42,true),s=l+30+v.getUint16(l+26,true)+v.getUint16(l+28,true),d=u.subarray(s,s+v.getUint32(o+20,true));
+      return v.getUint16(o+10,true)?new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text():td.decode(d)}
+    o+=46+nl+v.getUint16(o+30,true)+v.getUint16(o+32,true)}
+  return null}
+const IDS={N1:'a1mini',N2S:'a1',C11:'p1p',C12:'p1s','BL-P001':'x1c','BL-P002':'x1c',C13:'x1e',O1D:'h2d',O1S:'h2s',N7:'p2s'};
+function parse3mf(x){const d=new DOMParser().parseFromString(x,'text/xml');let g=0,s=0,pr;const by=new Map();
+  for(const p of d.querySelectorAll('plate')){const m=k=>p.querySelector(`metadata[key="${k}"]`)?.getAttribute('value');
+    g+=+m('weight')||0;s+=+m('prediction')||0;pr??=IDS[m('printer_model_id')];for(const f of p.querySelectorAll('filament')){const a=k=>f.getAttribute(k)||'',u=+a('used_g');if(u>0){const k=a('type')+a('color'),o=by.get(k)||{t:a('type'),col:a('color'),g:0};o.g+=u;by.set(k,o)}}}
+  return{g,s,pr,fs:[...by.values()]}}
+function parseG(x){const w=x.match(/;\s*total filament weight \[g\]\s*[:=]\s*([\d., ]+)/i)||x.match(/;\s*total filament used \[g\]\s*=\s*([\d., ]+)/i),
+  t=x.match(/total estimated time:\s*([\ddhms ]+)/i)||x.match(/estimated printing time[^=\n]*=\s*([\ddhms ]+)/i);let s=0;
+  if(t)for(const[,n,k]of t[1].matchAll(/(\d+)\s*([dhms])/g))s+=n*{d:86400,h:3600,m:60,s:1}[k];
+  const name=x.match(/;\s*printer_model\s*=\s*Bambu Lab (.+)/i)?.[1].trim().toLowerCase().replace(/ /g,''),pr=name&&(name.startsWith('x1carbon')||name=='x1'?'x1c':P.find(p=>p[0]==name)?.[0]);
+  const gs=w?w[1].split(',').map(v=>+v||0):[],ls=re=>(x.match(re)?.[1]||'').trim().split(';'),ty=ls(/;\s*filament_type\s*=\s*(.+)/),co=ls(/;\s*filament_colou?r\s*=\s*(.+)/),
+  ids=(x.match(/;\s*filament:\s*([\d,\s]+)/)?.[1]||'').split(',').map(v=>parseInt(v)-1);
+  return{g:gs.reduce((a,b)=>a+b,0),s,pr,fs:gs.map((g,i)=>{const j=gs.length==ty.length?i:ids[i]>=0?ids[i]:i;return{g,t:ty[j]||ty[0],col:co[j]}}).filter(f=>f.g>0)}}
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('fmsg').textContent='Leggo il file…';
+  try{let r;if(/\.3mf$/i.test(f.name)){const x=await unzip(await f.arrayBuffer(),'Metadata/slice_info.config');r=x?parse3mf(x):{}}
+    else r=parseG(f.size>4e6?await f.slice(0,2e6).text()+'\n'+await f.slice(-2e6).text():await f.text());
+    if(!r.g||!r.s)throw 0;
+    const mins=Math.round(r.s/60);S.h=String(Math.floor(mins/60));S.m=String(mins%60);if(r.pr)set('pr',r.pr);
+    const fs=r.fs.length?r.fs:[{g:r.g,t:S.fil[0].mat,col:S.fil[0].col}];
+    S.fil=fs.slice(0,16).map(f=>{const t=(f.t||'').toUpperCase(),mat=Object.keys(M).find(k=>t.startsWith(k))||S.fil[0].mat;return{mat,g:txt(f.g),price:priceOf(mat),col:/^#[0-9a-f]{6}/i.test(f.col)?f.col.slice(0,7).toLowerCase():'#ffffff'}});
+    $('name').value=f.name.replace(/(\.gcode)?\.(3mf|gcode)$/i,'').slice(0,60);
+    $('fmsg').textContent=`Letto ${f.name}: ${txt(r.g)} g, ${S.h} h ${S.m} min${r.pr?'':'. Stampante non riconosciuta: controllala qui sotto'}.`;fill();draw()
+  }catch{$('fmsg').textContent='In questo file non trovo peso e durata. In Bambu Studio premi «Affetta», poi esporta il file del piatto affettato (.gcode.3mf).'}
+  e.target.value=''};
+const start=d=>{let s=d?.S;if(!s)try{s=JSON.parse(localStorage.getItem('costo-stampa'))}catch{}
+  load(s);if(typeof d?.n=='string')$('name').value=d.n;fill();draw()};
+window.claude?.hot?.snapshot(()=>({S,n:$('name').value}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start();
+}</script></body></html>
