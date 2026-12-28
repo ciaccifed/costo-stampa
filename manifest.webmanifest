@@ -1,7 +1,7 @@
 {
  "id": "./",
- "name": "Costo Stampa 3D",
- "short_name": "Costo Stampa",
+ "name": "StampaConto",
+ "short_name": "StampaConto",
  "description": "Quanto costa una stampa 3D: filamento, corrente, supporti e montaggio.",
  "lang": "it",
  "start_url": "./",
