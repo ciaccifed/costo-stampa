@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8">
 <title>Costo stampa 3D</title>
-<meta name="claude:search" content="Calcolatore in italiano del costo di una stampa 3D con le stampanti Bambu Lab. Si inseriscono filamenti, ore, stampante, paese e lavoro a mano (supporti, montaggio), oppure si carica un file di Bambu Studio, e si ottiene la spesa di filamento e corrente. Ha quattro schede: calcolo, stampe salvate, confronto stampanti, confronto paesi. Aspetto da app verde e grigia con schede arrotondate e una stampante 3D realistica che si ruota col dito, con un vaso a strati nei colori scelti. 3D print cost calculator.">
+<meta name="claude:search" content="Calcolatore in italiano del costo di una stampa 3D con le stampanti Bambu Lab. Si inseriscono filamenti, ore, stampante, paese e lavoro a mano (supporti, montaggio), oppure si carica un file di Bambu Studio, e si ottiene la spesa di filamento e corrente. Ha cinque schede: calcolo, stampe salvate, preventivo per il cliente, confronto stampanti, confronto paesi. Aspetto da app verde e grigia con schede arrotondate e una stampante 3D realistica che si ruota col dito, con un vaso a strati nei colori scelti. 3D print cost calculator.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>@font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:100 900;font-display:swap}body{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}</style><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icona-192.png"><link rel="apple-touch-icon" href="icona-180.png"><meta name="theme-color" content="#262e31"><meta name="apple-mobile-web-app-title" content="Costo Stampa"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>dialog{max-width:420px;border:0;border-radius:18px;padding:22px;background:var(--card);color:var(--ink)}dialog::backdrop{background:#0009}dialog ol{padding-left:22px}dialog li{margin-block:8px}dialog form{margin-top:16px}dialog button{background:var(--btn);color:#fff;width:100%}</style>
 <style>
@@ -14,7 +14,7 @@ h1,h2{margin:0;line-height:1.15;letter-spacing:-.02em}h1{font-size:20px;font-wei
 p{margin:0;max-width:68ch}a{color:inherit}
 header{--st:var(--safe-area-inset-top,env(safe-area-inset-top,0px));background:var(--dark);border-top:var(--st) solid var(--dark);color:#fff;display:flex;align-items:center;gap:32px;padding:0 max(24px,calc((100vw - 1200px)/2));min-height:60px;position:sticky;top:0;z-index:3}
 nav{display:flex;align-self:stretch;gap:4px}
-nav a{display:flex;align-items:center;gap:8px;padding:0 16px;min-height:60px;color:#c6ced1;text-decoration:none;font-weight:600;font-size:15px}
+nav a{display:flex;align-items:center;gap:8px;padding:0 14px;min-height:60px;color:#c6ced1;text-decoration:none;font-weight:600;font-size:15px}
 nav a:hover{color:#fff}nav a[aria-current]{background:var(--btn);color:#fff}
 nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #inst{margin-left:auto}
@@ -48,7 +48,11 @@ summary{cursor:pointer;font-weight:700;font-size:18px;letter-spacing:-.02em}deta
 #calc{color:#d3dadc}
 #save{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
 #save input{background:#fff;color:#1c2326}#save ::placeholder{color:#586367}#save button{height:46px}
-#acts{display:flex;flex-wrap:wrap;gap:10px}#acts button{background:#ffffff24;color:#fff}#qmsg{font-size:15px;color:#d3dadc}
+#acts{display:flex;flex-wrap:wrap;gap:10px}#acts button{background:#ffffff24;color:#fff}
+.q .card{gap:14px}#sheet h3{margin:0;font-size:24px;line-height:1.2;letter-spacing:-.02em;overflow-wrap:anywhere}
+#qd{margin:0;display:grid;gap:8px}#qd div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px}#qd dt{color:var(--mut)}#qd dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+#qp{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid var(--line);padding-top:14px;font-weight:600}#qp b{font-size:40px;font-weight:800;line-height:1.1;letter-spacing:-.03em;overflow-wrap:anywhere}
+#qa{display:flex;gap:10px}#qa .btn{flex:1}[data-view=preventivo] #dock{display:none}
 #add,#more{justify-self:start}
 #fils{display:grid;gap:8px}
 .fr{display:grid;grid-template-columns:46px minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr) 40px;gap:8px;align-items:center}
@@ -71,7 +75,7 @@ footer{max-width:1248px;margin:auto;padding:0 24px 32px}footer details{backgroun
 @media(max-width:480px){.fr{grid-template-columns:44px minmax(0,1.45fr) minmax(0,1fr) minmax(0,1fr) 32px;gap:6px}.fr select{padding:0 2px}}
 @media(max-width:860px){
 header{padding:0 16px;min-height:54px;gap:12px}#inst{font-size:14px;padding:6px 14px}
-nav{position:fixed;inset:auto 0 0;z-index:4;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding-bottom:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px))}
+nav{position:fixed;inset:auto 0 0;z-index:4;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding-bottom:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px))}
 nav a,nav a:hover{flex-direction:column;justify-content:center;gap:2px;min-height:60px;padding:0;font-size:13px;color:var(--mut)}nav a[aria-current]{background:none;color:var(--txt)}
 main{padding:12px}.view{gap:12px}.in{gap:12px}.view>h2{padding:8px 4px 0;font-size:28px}.view>p{padding-inline:4px}
 .top{grid-template-columns:minmax(0,1fr);gap:12px}.out{position:static;order:-1;padding:18px}.card{padding:16px}
@@ -88,6 +92,7 @@ footer{padding:0 12px 150px}
 <nav aria-label="Sezioni">
 <a href="#calcola"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg>Calcola</a>
 <a href="#stampe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg>Stampe</a>
+<a href="#preventivo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8.5L19 7.5V21H6zM14 3v5h5M9.5 12.5h6M9.5 16.5h6"/></svg>Preventivo</a>
 <a href="#stampanti"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 8h16M12 8v3.5M8 17h8"/></svg>Stampanti</a>
 <a href="#paesi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg>Paesi</a>
 </nav><button id="inst" hidden></button></header>
@@ -114,8 +119,7 @@ footer{padding:0 12px 150px}
 <label><span>La tua ora, in <span class="cu"></span></span><input id="rate" inputmode="decimal"></label>
 <label><span>Viti e pezzi, in <span class="cu"></span></span><input id="ext" inputmode="decimal"></label>
 </div><p class="hint" id="lab"></p></div>
-<details id="det" class="card" style="display:block"><summary>Prezzo di vendita e altri costi</summary><div class="f">
-<label>Ricarico per la vendita (%)<input id="mk" inputmode="decimal"></label>
+<details id="det" class="card" style="display:block"><summary>Altri costi</summary><div class="f">
 <label>Copie<input id="copies" inputmode="numeric"></label>
 <label>Spurgo e scarti in più (g)<input id="purge" inputmode="decimal"></label>
 <label>Stampe che falliscono (%)<input id="fail" inputmode="decimal"></label>
@@ -131,10 +135,18 @@ footer{padding:0 12px 150px}
 <p id="sell" hidden></p>
 <p id="calc"></p>
 <form id="save"><label>Nome della stampa<input id="name" maxlength="60" autocomplete="off" placeholder="Per esempio: vaso soggiorno"></label><button>Salva</button></form>
-<div id="acts"><button id="quote">Preventivo per il cliente</button><button id="copy">Copia i miei costi</button></div>
-<p id="qmsg" role="status" hidden></p>
+<div id="acts"><button id="copy">Copia i miei costi</button></div>
 </div></div></div>
 <div class="view" id="v-stampe" hidden><h2>Le tue stampe</h2><p id="snote" role="status"></p><div id="slist" class="card" style="gap:0"></div></div>
+<div class="view" id="v-preventivo" hidden><h2>Preventivo</h2><p>Il cliente vede solo questo foglio, mai i tuoi costi. I dati della stampa sono quelli della scheda Calcola.</p>
+<div class="top q"><div class="card"><div class="f">
+<label class="wide">Cosa stampi<input id="qn" maxlength="60" autocomplete="off" placeholder="Per esempio: vaso soggiorno"></label>
+<label class="wide">Cliente<input id="qc" maxlength="60" autocomplete="off" placeholder="Facoltativo"></label>
+<label class="wide">Nota<input id="qt" maxlength="140" autocomplete="off" placeholder="Per esempio: pronto in 3 giorni"></label>
+<label class="wide">Ricarico sul costo (%)<input id="mk" inputmode="decimal"></label>
+</div><p class="hint" id="qgain"></p></div>
+<div class="card" id="sheet"><h3 id="qh"></h3><dl id="qd"></dl><div id="qp"><span>Prezzo</span><b id="qv"></b></div>
+<div id="qa"><button id="quote" class="btn">Manda il preventivo</button><button id="qcopy">Copia</button></div><p class="hint" id="qmsg" role="status" hidden></p></div></div></div>
 <div class="view" id="v-stampanti" hidden><h2>Con ogni Bambu Lab</h2><p id="pnote"></p><div id="plist" class="card list" style="gap:2px"></div></div>
 <div class="view" id="v-paesi" hidden><h2>In ogni paese</h2><p id="cnote"></p>
 <div class="tools card" style="max-width:none"><label>Cerca un paese<input id="q" type="search" autocomplete="off"></label><label>Ordine<select id="ord"><option value="hi">Dal più caro</option><option value="lo">Dal meno caro</option><option value="az">A–Z</option></select></label></div>
@@ -220,7 +232,7 @@ function draw(){
   $('parts').innerHTML=items(c).map(q=>`<div><i style="background:${q[2]}"></i>${q[0]}, ${Math.round(q[1]/c.t*100)}%<b>${money(q[1])}</b></div>`).join('');
   const mi=(num(S.sup)+num(S.asm))*c.n;$('lab').textContent=mi?`${txt(mi,0)} minuti di lavoro${c.n>1?` per ${c.n} copie`:''}: ${money(c.ls+c.la)}.`:'Minuti e pezzi per una copia. Scrivi quanto vale un’ora del tuo tempo.';
   last3=c;paint3?.(c);
-  const mk=num(S.mk);$('sell').hidden=!mk;$('sell').textContent=`Da vendere a ${money(c.t*(1+mk/100))}, guadagno ${money(c.t*mk/100)}`;drawSaved();
+  const mk=num(S.mk);$('sell').hidden=!mk;$('sell').textContent=`Da vendere a ${money(c.t*(1+mk/100))}, guadagno ${money(c.t*mk/100)}`;drawSaved();drawQuote(c);
   const warm=['a1mini','a2l'].includes(S.pr)&&mats().some(m=>['ABS','PC'].includes(M[m][1]));
   $('calc').textContent=`${txt(c.g,1)} g di filamento, ${txt(c.h,1)} ore a ${txt(w,0)} W${we?' (stima)':''}: ${txt(c.kwh,2)} kWh${num(S.fail)?', errori compresi':''}.${warm?' Attenzione: il piatto arriva solo a 80 °C, non basta per tutti i materiali scelti.':''}`;
   const pl=P.map(q=>{const[a,e]=watt(q);return{q,a,e,c:cost(a,tar)}}).sort((a,b)=>a.a-b.a),pm=Math.max(...pl.map(x=>x.c.el));
@@ -270,10 +282,10 @@ async function del(x){err='';gone=x;saved=saved.filter(y=>y.id!=x.id);keep();dra
   if(cloud)try{await cloud.db.doc(cloud.path+'/'+x.id).delete()}catch{gone=null;saved.push(x);err='Non sono riuscito a togliere la stampa. Riprova.';drawSaved()}}
 $('save').onsubmit=e=>{e.preventDefault();const c=cost(myWatt()[0],tariff()),name=$('name').value.trim()||$('what').textContent;gone=null;
   put({id:'s'+Date.now(),at:Date.now(),name,eur:c.t/FX[S.cur],info:`${txt(c.g,1)} g ${mats().join(' + ')}, ${printer()[1]}, ${country().n}`,state:JSON.parse(JSON.stringify(S))});
-  $('name').value='';const b=$('save').querySelector('button');b.textContent='Salvata';setTimeout(()=>b.textContent='Salva',1800)};
+  if($('name').value.trim())$('qn').value=name;$('name').value='';drawQuote();const b=$('save').querySelector('button');b.textContent='Salvata';setTimeout(()=>b.textContent='Salva',1800)};
 $('slist').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=saved.find(y=>y.id==b.closest('.s').dataset.id);if(!x)return;
   if(b.className=='d')return del(x);
-  const pr=S.prices;load(x.state);S.prices=pr;fill();draw();location.hash='calcola'};
+  const pr=S.prices;load(x.state);S.prices=pr;$('qn').value=x.name;fill();draw();location.hash='calcola'};
 (async()=>{try{const[db,user]=await Promise.all([window.claude?.use?.('db'),window.claude?.use?.('user')]);const id=db&&user&&await user.id();if(!id)return;
   const path='data/users/'+id;let first=true;
   db.collection(path).onSnapshot(async q=>{if(first&&q.metadata?.fromCache)return;const l=q.docs.map(d=>({...d.data(),id:d.id}));
@@ -290,10 +302,18 @@ const pick=(box,k)=>$(box).addEventListener('click',e=>{const b=e.target.closest
 pick('plist','pr');pick('clist','cc');
 window.riepilogo=()=>{const c=cost(myWatt()[0],tariff());return `${$('what').textContent}\n${items(c).map(q=>`${q[0]}: ${money(q[1])}`).join('\n')}\nTotale: ${money(c.t)}${num(S.mk)?`\nPrezzo di vendita: ${money(c.t*(1+num(S.mk)/100))}`:''}`};
 // preventivo: solo il prezzo finale, mai i costi
-window.preventivo=()=>{const c=cost(myWatt()[0],tariff());return ['Preventivo stampa 3D',$('name').value.trim(),`Materiale: ${mats().join(' + ')}`,c.n>1&&`Copie: ${c.n}`,c.ls>0&&'Rimozione dei supporti inclusa',c.la>0&&'Montaggio incluso',`Prezzo: ${money(c.t*(1+num(S.mk)/100))}`,`Data: ${day(Date.now())}`].filter(Boolean).join('\n')};
-$('quote').onclick=async()=>{const text=window.preventivo(),say=t=>{$('qmsg').hidden=false;$('qmsg').textContent=t+(num(S.mk)?'':' Attenzione: il ricarico è 0, quindi è il prezzo di costo. Lo cambi in «Prezzo di vendita e altri costi».')};
-  if(navigator.share)try{await navigator.share({title:'Preventivo stampa 3D',text});return say('Preventivo pronto.')}catch(e){if(e.name=='AbortError'||/cancel/i.test(e.message))return}
-  try{await navigator.clipboard.writeText(text);say('Preventivo copiato: incollalo in un messaggio.')}catch{say('Non sono riuscito a copiarlo.')}};
+function quoteRows(c){const hand=[c.ls>0&&'rimozione dei supporti',c.la>0&&'montaggio',c.ex>0&&'viti e pezzi'].filter(Boolean).join(', ');
+  return [['Cliente',$('qc').value.trim()],['Materiale',mats().join(' + ')],['Copie',c.n>1&&String(c.n)],['Compreso',hand],['Data',day(Date.now())],['Nota',$('qt').value.trim()]].filter(q=>q[1])}
+const quoteName=()=>$('qn').value.trim()||$('name').value.trim()||'Stampa 3D';
+function drawQuote(c=last3){if(!c)return;const k=num(S.mk);$('qh').textContent=quoteName();$('qv').textContent=money(c.t*(1+k/100));$('qmsg').hidden=true;
+  $('qd').innerHTML=quoteRows(c).map(q=>`<div><dt>${q[0]}</dt><dd>${esc(q[1])}</dd></div>`).join('');
+  $('qgain').textContent=k?`A te costa ${money(c.t)}, guadagni ${money(c.t*k/100)}. Questa riga la vedi solo tu.`:`Con ricarico 0 vendi al prezzo di costo, ${money(c.t)}. Scrivi per esempio 50 per guadagnarci.`}
+window.preventivo=()=>{const c=cost(myWatt()[0],tariff());return ['Preventivo: '+quoteName(),...quoteRows(c).map(q=>q.join(': ')),`Prezzo: ${money(c.t*(1+num(S.mk)/100))}`].join('\n')};
+const qsay=t=>{$('qmsg').hidden=false;$('qmsg').textContent=t};
+const qcopy=async()=>{try{await navigator.clipboard.writeText(window.preventivo());qsay('Preventivo copiato: incollalo in un messaggio.')}catch{qsay('Non sono riuscito a copiarlo.')}};
+$('qcopy').onclick=qcopy;for(const i of['qn','qc','qt','name'])$(i).addEventListener('input',()=>drawQuote());
+$('quote').onclick=async()=>{if(navigator.share)try{await navigator.share({title:'Preventivo stampa 3D',text:window.preventivo()});return}catch(e){if(e.name=='AbortError'||/cancel/i.test(e.message))return}
+  qcopy()};
 $('copy').onclick=async()=>{let ok=1;
   try{await navigator.clipboard.writeText(window.riepilogo())}catch{ok=0}
   $('copy').textContent=ok?'Copiato':'Copia non riuscita';setTimeout(()=>$('copy').textContent='Copia i miei costi',1800)};
@@ -376,8 +396,8 @@ function scene3(){
     col.needsUpdate=true;go3(mv?6000:1500)};
   swap(true);size();if(last3)paint3(last3)}
 {const l=document.createElement('script');l.src='three.min.js';l.onload=()=>{try{scene3()}catch(e){paint3=null;console.error(e);$('scene').hidden=$('parts').hidden=true;$('art').style.display=''}};document.head.append(l)}
-const V=['calcola','stampe','stampanti','paesi'];let view;
-function go(){const h=location.hash.slice(1);view=V.includes(h)?h:V[0];for(const v of V)$('v-'+v).hidden=v!=view;
+const V=['calcola','stampe','preventivo','stampanti','paesi'];let view;
+function go(){const h=location.hash.slice(1);view=V.includes(h)?h:V[0];for(const v of V)$('v-'+v).hidden=v!=view;document.body.dataset.view=view;
   document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
 addEventListener('hashchange',go);go();
 // --- lettura dei file di Bambu Studio (zip letto a mano, niente librerie) ---
