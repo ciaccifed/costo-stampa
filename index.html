@@ -3,7 +3,7 @@
 <title>Calcolo costo stampa 3D</title>
 <meta name="claude:search" content="Calcolatore in italiano del costo di una stampa 3D con le stampanti Bambu Lab. Si inseriscono filamenti, ore, stampante, paese e lavoro a mano (supporti, montaggio), oppure si carica un file di Bambu Studio, e si ottiene la spesa di filamento e corrente. Ha cinque schede: calcolo, stampe salvate, preventivo per il cliente, confronto stampanti, confronto paesi. Aspetto da app verde e grigia con schede arrotondate e una stampante 3D realistica che si ruota col dito, con un vaso a strati nei colori scelti. 3D print cost calculator.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<style>@font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:100 900;font-display:swap}body{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}</style><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icona-192.png"><link rel="apple-touch-icon" href="icona-180.png"><meta name="theme-color" content="#262e31"><meta name="apple-mobile-web-app-title" content="Costo stampa 3D"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>dialog{max-width:420px;border:0;border-radius:18px;padding:22px;background:var(--card);color:var(--ink)}dialog::backdrop{background:#0009}dialog ol{padding-left:22px}dialog li{margin-block:8px}dialog form{margin-top:16px}dialog button{background:var(--btn);color:#fff;width:100%}</style>
+<style>@font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:100 900;font-display:swap}body{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}</style><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icona-192.png"><link rel="apple-touch-icon" href="icona-180.png"><meta name="theme-color" content="#262e31"><meta name="apple-mobile-web-app-title" content="Costo stampa 3D"><meta name="apple-mobile-web-app-capable" content="yes"><style>dialog{max-width:420px;border:0;border-radius:18px;padding:22px;background:var(--card);color:var(--ink)}dialog::backdrop{background:#0009}dialog ol{padding-left:22px}dialog li{margin-block:8px}dialog form{margin-top:16px}dialog button{background:var(--btn);color:#fff;width:100%}</style>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#eff1f2,#14181a);--card:light-dark(#fff,#21272a);--ink:light-dark(#1c2326,#f0f3f4);--mut:light-dark(#586367,#a5b0b4);--line:light-dark(#dde2e4,#3a4347);--soft:light-dark(#e4f6ea,#173a26);--green:#00ae42;--btn:#00983b;--txt:light-dark(#00783a,#4fd984);--dark:#262e31}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -12,7 +12,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,-apple-s
 h1,h2{margin:0;line-height:1.15;letter-spacing:-.02em}h1{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;line-height:1.1}h1 b{white-space:nowrap}h1 svg{width:32px;height:32px;flex:none}h1 rect{fill:var(--green)}h1 path{stroke:#fff;stroke-width:1.9;stroke-linecap:round}h1 b{font-weight:800;color:#4fd984}h2{font-size:18px;font-weight:700}
 .view>h2{font-size:30px}
 p{margin:0;max-width:68ch}a{color:inherit}
-header{--st:var(--safe-area-inset-top,env(safe-area-inset-top,0px));background:var(--dark);border-top:var(--st) solid var(--dark);color:#fff;display:flex;align-items:center;gap:32px;padding:0 max(24px,calc((100vw - 1200px)/2));min-height:60px;position:sticky;top:0;z-index:3}
+header{--st:var(--safe-area-inset-top,env(safe-area-inset-top,0px));background:var(--dark);border-top:var(--st) solid var(--dark);color:#fff;display:flex;align-items:center;gap:32px;padding:min(14px,var(--st)) max(24px,calc((100vw - 1200px)/2)) 0;min-height:calc(60px + var(--st) + min(14px,var(--st)));position:sticky;top:0;z-index:3}
 nav{display:flex;align-self:stretch;gap:4px}
 nav a{display:flex;align-items:center;gap:8px;padding:0 14px;min-height:60px;color:#c6ced1;text-decoration:none;font-weight:600;font-size:15px}
 nav a:hover{color:#fff}nav a[aria-current]{background:var(--btn);color:#fff}
@@ -75,7 +75,7 @@ footer{max-width:1248px;margin:auto;padding:0 24px 32px}footer details{backgroun
 @media(max-width:480px){.fr{grid-template-columns:44px minmax(0,1.45fr) minmax(0,1fr) minmax(0,1fr) 32px;gap:6px}.fr select{padding:0 2px}.fh{font-size:13px}}
 @media(max-width:350px){.fr{grid-template-columns:36px minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr) 24px;gap:4px}.fr input{padding:0 5px}.fh{font-size:11px;letter-spacing:-.02em}}
 @media(max-width:960px){
-header{padding:0 16px;min-height:54px;gap:12px}h1{font-size:17px}#inst{font-size:14px;padding:6px 14px}
+header{padding-inline:16px;min-height:calc(54px + var(--st) + min(14px,var(--st)));gap:12px}h1{font-size:17px}#inst{font-size:14px;padding:6px 14px}
 nav{position:fixed;inset:auto 0 0;z-index:4;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,auto);justify-content:space-around;gap:0;padding-inline:4px;padding-bottom:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px))}
 nav a,nav a:hover{flex-direction:column;justify-content:center;gap:2px;min-height:60px;padding:0 2px;font-size:clamp(10.5px,3.4vw,13px);white-space:nowrap;color:var(--mut)}nav a[aria-current]{background:none;color:var(--txt)}
 main{padding:12px}.view{gap:12px}.in{gap:12px}.view>h2{padding:8px 4px 0;font-size:28px}.view>p{padding-inline:4px}
@@ -87,7 +87,7 @@ main{padding:12px}.view{gap:12px}.in{gap:12px}.view>h2{padding:8px 4px 0;font-si
 footer{padding:0 12px 150px}
 #dock{display:flex;justify-content:space-between;align-items:center;gap:12px;position:fixed;inset:auto 12px calc(70px + var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)));z-index:3;background:var(--btn);color:#fff;border-radius:16px;padding:9px 18px;font-weight:600;text-align:left;box-shadow:0 4px 14px #0004}#dock b{font-size:24px;font-weight:800;white-space:nowrap}
 }
-@media(max-width:350px){header{padding:0 12px;gap:8px}h1{font-size:16px;gap:7px}h1 svg{width:26px;height:26px}#inst{font-size:13px;padding:6px 11px}#tot{font-size:42px}.list{padding:4px}.r{font-size:14px;gap:6px 8px;padding-inline:6px}.r .n{overflow-wrap:anywhere}#qa{flex-wrap:wrap}#qa .btn{padding-inline:10px}.fh{font-size:10px}}
+@media(max-width:350px){header{padding-inline:12px;gap:8px}h1{font-size:16px;gap:7px}h1 svg{width:26px;height:26px}#inst{font-size:13px;padding:6px 11px}#tot{font-size:42px}.list{padding:4px}.r{font-size:14px;gap:6px 8px;padding-inline:6px}.r .n{overflow-wrap:anywhere}#qa{flex-wrap:wrap}#qa .btn{padding-inline:10px}.fh{font-size:10px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:auto}}
 </style></head><body>
 <header><h1><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M9.6 24.0H22.4M7.9 21.3H24.1M7.4 18.6H24.6M8.3 15.9H23.7M10.2 13.2H21.8M12.4 10.5H19.6M13.9 7.8H18.1"/></svg><span>Calcolo costo <b>stampa 3D</b></span></h1>
